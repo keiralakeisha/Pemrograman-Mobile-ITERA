@@ -44,10 +44,9 @@ Saya telah mengimplementasikan fitur tambahan sesuai tantangan tugas:
 
 ## 📸 Screenshot Aplikasi
 
-| Tampilan Utama (Flow & Counter) | Simulasi Error Handling (Bonus) |
-|:-------------------------------:|:-----------------------------:|
+| Tampilan Utama (Flow & Counter) dan Simulasi Error Handling (Bonus) |
+|:------------------------------------------------------------:|
 | ![Main App]![bukti_tugas2](https://github.com/user-attachments/assets/8db2c75a-91fa-466e-aee7-38e7f7f74822)
- | *(Pastikan screenshot menampilkan kotak merah error)* |
 
 ---
 
