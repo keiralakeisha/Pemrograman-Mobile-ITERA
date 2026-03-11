@@ -91,7 +91,7 @@ class BeritaViewModel {
 // --- TAMPILAN UI ---
 @Composable
 @Preview
-fun App() {
+fun Tugas2App() { // <--- KESALAHANNYA ADA DI SINI SEBELUMNYA (Kurang kata 'fun')
     MaterialTheme {
         // Setup Logic
         val viewModel = remember { BeritaViewModel() }
