@@ -1,4 +1,6 @@
-# Tugas 2 - Pengembangan Aplikasi Mobile (Advanced Kotlin)
+# Tugas 2 dan Tugas 3 - Pengembangan Aplikasi Mobile (Advanced Kotlin dan Jetpack Compose)
+
+# Tugas 2 Advanced Kotlin
 
 **Nama**: Keira Lakeisha Fachra Fuady  
 **NIM**: 123140142  
@@ -49,5 +51,21 @@ Saya telah mengimplementasikan fitur tambahan sesuai tantangan tugas:
 | ![Main App]![bukti_tugas2](https://github.com/user-attachments/assets/8db2c75a-91fa-466e-aee7-38e7f7f74822)
 
 ---
+
+# Tugas 3 Profil Interaktif (Jetpack Compose)
+
+Aplikasi ini adalah sebuah halaman profil interaktif yang dibangun menggunakan **Jetpack Compose**.
+
+## ✨ Fitur Aplikasi
+- Menampilkan UI profil (Foto, Nama, Status, dan Kartu Kontak).
+- Menerapkan desain *layout* yang rapi dengan tema warna pastel.
+- Terdapat tombol **"Lihat Profil Lengkap"** yang interaktif.
+- **[Bonus Terpenuhi]** Mengimplementasikan **`AnimatedVisibility`** untuk memunculkan teks biografi dengan animasi yang halus saat tombol diklik.
+
+## 📸 Dokumentasi / Screenshot Hasil
+Berikut adalah bukti tampilan aplikasi saat dijalankan dan tombol "Lihat Profil Lengkap" telah diklik:
+
+![bukti_tugas3](https://github.com/user-attachments/assets/92e91670-9802-40c3-9d2d-3defe67e4d37)
+
 
 **Terima kasih!**
