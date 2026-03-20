@@ -40,7 +40,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 
-// --- MODEL DATA ---
 data class Berita(
     val judul: String,
     val kategori: String,
@@ -48,7 +47,6 @@ data class Berita(
     val isError: Boolean = false
 )
 
-// --- VIEWMODEL (LOGIKA UTAMA) ---
 class BeritaViewModel {
     // 1. StateFlow: Hitung jumlah klik
     private val _jumlahBaca = MutableStateFlow(0)
@@ -76,22 +74,20 @@ class BeritaViewModel {
             emit(item)
         }
     }.catch { error ->
-        // BONUS: Tangkap error pakai .catch biar aplikasi gak crash
         emit(Berita("Terjadi Kesalahan!", "Error", "Pesan: ${error.message}", true))
     }
 
     // 3. Coroutines Async: Simulasi loading saat klik
     suspend fun bacaDetail(data: Berita): String {
-        delay(1000) // Pura-pura loading 1 detik
+        delay(1000)
         _jumlahBaca.value += 1 // Update counter
         return "Kamu sedang membaca: ${data.judul}"
     }
 }
 
-// --- TAMPILAN UI ---
 @Composable
 @Preview
-fun Tugas2App() { // <--- KESALAHANNYA ADA DI SINI SEBELUMNYA (Kurang kata 'fun')
+fun Tugas2App() {
     MaterialTheme {
         // Setup Logic
         val viewModel = remember { BeritaViewModel() }
