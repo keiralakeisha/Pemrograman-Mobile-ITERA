@@ -31,6 +31,8 @@ Aplikasi pencatatan sederhana (Notes App) berbasis Android yang dibangun menggun
 | :---: | :---: |
 | "<img width="386" height="869" alt="WhatsApp Image 2026-04-24 at 12 06 09" src="https://github.com/user-attachments/assets/e50363fb-12ad-4a97-b2a7-9d75a062cff7" />| "<img width="380" height="868" alt="WhatsApp Image 2026-04-24 at 12 06 37" src="https://github.com/user-attachments/assets/3b186f5e-aafa-4b73-8461-f5a90ac9bcf2" />|
 
+Link Demo: https://drive.google.com/file/d/17C9SdrOxx3vQECjGUC7VDLkw5veyA157/view?usp=sharing
+
 ## Cara Menjalankan Aplikasi (How to Run)
 
 1.  **Clone repositori ini:**
