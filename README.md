@@ -1,84 +1,46 @@
-# Tugas 2, Tugas 3, Tugas 4 
+# Tugas 7 - Pastel Notes App
 
-# Tugas 2 Advanced Kotlin
-
-**Nama**: Keira Lakeisha Fachra Fuady  
-**NIM**: 123140142  
-**Prodi**: Teknik Informatika - Institut Teknologi Sumatera (ITERA)  
-**Mata Kuliah**: Pengembangan Aplikasi Mobile
+Aplikasi pencatatan sederhana (Notes App) berbasis Android yang dibangun menggunakan **Compose Multiplatform** dan **SQLDelight** untuk penyimpanan database lokal. Aplikasi ini memiliki fitur CRUD lengkap dengan antarmuka bertema Pink Pastel yang cantik dan dukungan *Dark Mode*.
 
 ---
 
-## 📱 Deskripsi Aplikasi
-**News Feed Simulator** adalah aplikasi sederhana berbasis **Kotlin Multiplatform (KMP)** yang mendemonstrasikan penggunaan konsep *Asynchronous Programming* modern.
+## Fitur Utama (Features)
 
-Aplikasi ini mensimulasikan aliran berita yang masuk secara *real-time* dan memungkinkan pengguna untuk membaca detail berita serta memfilter kategori.
-
-## 🚀 Fitur Utama
-Aplikasi ini dibangun untuk memenuhi kriteria penilaian praktikum dengan fitur sebagai berikut:
-
-1.  **Kotlin Flow**:
-    - Menggunakan `flow {}` builder untuk memancarkan data berita baru secara otomatis setiap **2 detik**.
-2.  **State Management (StateFlow)**:
-    - Menggunakan `StateFlow` untuk melacak dan menampilkan **jumlah berita yang telah dibaca** secara reaktif.
-3.  **Coroutines (Async)**:
-    - Menerapkan `suspend function` dan `delay` untuk mensimulasikan proses *loading* saat mengambil detail berita.
-4.  **Flow Operators**:
-    - Menggunakan operator filter untuk memilah berita berdasarkan kategori (**Teknologi** atau **Lokal**).
-
-## 🏆 Fitur Bonus (+10%)
-Saya telah mengimplementasikan fitur tambahan sesuai tantangan tugas:
-
-- [x] **Unit Testing**: 
-    - Menggunakan library `kotlinx-coroutines-test` untuk menguji logika `BeritaViewModel`.
-    - Pengujian meliputi verifikasi emisi data Flow dan perhitungan StateFlow counter.
-    - File test: `commonTest/kotlin/BeritaViewModelTest.kt`.
-    
-- [x] **Error Handling**:
-    - Menggunakan operator `.catch` pada Flow untuk menangkap *exception* (simulasi error server).
-    - Menampilkan *fallback UI* (Card berwarna merah) saat terjadi error, sehingga aplikasi tidak *force close*.
-
-## 🛠️ Teknologi yang Digunakan
-- **Bahasa**: Kotlin
-- **Framework UI**: Compose Multiplatform
-- **Concurrency**: Kotlin Coroutines & Flow
-- **Testing**: Kotlin Test & Coroutines Test
-
-## 📸 Screenshot Aplikasi
-
-| Tampilan Utama (Flow & Counter) dan Simulasi Error Handling (Bonus) |
-|:------------------------------------------------------------:|
-| ![Main App]![bukti_tugas2](https://github.com/user-attachments/assets/8db2c75a-91fa-466e-aee7-38e7f7f74822)
+* **Create:** Menambahkan catatan baru dengan judul dan isi.
+* **Read:** Menampilkan daftar catatan dalam bentuk kartu warna-warni yang responsif.
+* **Update:** Mengedit judul atau isi catatan yang sudah ada.
+* **Delete:** Menghapus catatan dari database secara permanen.
+* **Search:** Mencari catatan berdasarkan kata kunci (judul/isi).
+* **Dynamic Theming:** Tema Pink Pastel khusus yang sudah dikunci (bebas dari intervensi warna sistem bawaan) dan fitur *Dark Mode* interaktif.
 
 ---
 
-# Tugas 3 Profil Interaktif (Jetpack Compose)
+## Teknologi yang Digunakan (Tech Stack)
 
-Aplikasi ini adalah sebuah halaman profil interaktif yang dibangun menggunakan **Jetpack Compose**.
-
-## ✨ Fitur Aplikasi
-- Menampilkan UI profil (Foto, Nama, Status, dan Kartu Kontak).
-- Menerapkan desain *layout* yang rapi dengan tema warna pastel.
-- Terdapat tombol **"Lihat Profil Lengkap"** yang interaktif.
-- **[Bonus Terpenuhi]** Mengimplementasikan **`AnimatedVisibility`** untuk memunculkan teks biografi dengan animasi yang halus saat tombol diklik.
-
-## 📸 Dokumentasi / Screenshot Hasil
-Berikut adalah bukti tampilan aplikasi saat dijalankan dan tombol "Lihat Profil Lengkap" telah diklik:
-
-![bukti_tugas3](https://github.com/user-attachments/assets/92e91670-9802-40c3-9d2d-3defe67e4d37)
-
-# Tugas 4 Pemrograman Mobile: Profil App (MVVM, State Hoisting, & Dark Mode)
-
-Repository ini berisi kumpulan tugas praktikum Mobile yang disatukan dalam satu *project* Jetpack Compose.
-
-## ✨ Deskripsi Tugas 4
-Pada Tugas 4 ini, aplikasi profil dikembangkan lebih lanjut dengan menerapkan arsitektur dan fungsionalitas tingkat lanjut menggunakan Jetpack Compose:
-
-1. **MVVM (Model-View-ViewModel):** Memisahkan *business logic* (`ProfileViewModel`) dari komponen UI (`AppTugas4`), sehingga kode lebih rapi dan mudah di-*maintenance*.
-2. **State Hoisting:** Menerapkan komponen UI yang *stateless* (seperti komponen `InputForm`), sehingga fungsi dapat digunakan kembali secara efisien.
-3. **Dark Mode Toggle:** Implementasi pergantian tema (Terang/Gelap) yang dikelola melalui StateFlow, memungkinkan perubahan warna latar, *card*, dan teks secara *real-time*.
-4. **Edit Profil Dinamis:** Menambahkan tombol "Edit Profil" dengan animasi transisi (`AnimatedVisibility`) yang memungkinkan pengguna mengubah Nama dan Bio secara langsung.
+* **Bahasa:** Kotlin
+* **UI Framework:** Jetpack Compose / Compose Multiplatform
+* **Database:** SQLDelight (Local SQLite Database)
+* **Asynchronous:** Kotlin Coroutines & Flow
+* **Arsitektur:** Repository Pattern
 
 ---
 
-**Terima kasih!**
+## Dokumentasi (Screenshots)
+
+| Tampilan Terang (Light Mode) | Tampilan Gelap (Dark Mode) |
+| :---: | :---: |
+| "<img width="386" height="869" alt="WhatsApp Image 2026-04-24 at 12 06 09" src="https://github.com/user-attachments/assets/e50363fb-12ad-4a97-b2a7-9d75a062cff7" />| "<img width="380" height="868" alt="WhatsApp Image 2026-04-24 at 12 06 37" src="https://github.com/user-attachments/assets/3b186f5e-aafa-4b73-8461-f5a90ac9bcf2" />|
+
+## Cara Menjalankan Aplikasi (How to Run)
+
+1.  **Clone repositori ini:**
+    ```bash
+    git clone [https://github.com/username-kamu/nama-repo-kamu.git](https://github.com/username-kamu/nama-repo-kamu.git)
+    ```
+2.  Buka folder *project* menggunakan **Android Studio**.
+3.  Tunggu proses sinkronisasi Gradle (gajah 🐘) selesai.
+4.  Pilih *device* atau emulator (misal: Pixel 6 API 33).
+5.  Klik tombol **Run (▶️)** di pojok kanan atas atau tekan `Shift + F10`.
+
+---
+*Dibuat untuk memenuhi Tugas 7 Pemrograman Mobile / Aplikasi Multiplatform.*
