@@ -7,6 +7,13 @@ import androidx.activity.compose.setContent
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        try {
+            initKoin()
+        } catch (e: Exception) {
+
+        }
+
         setContent {
             AppTugas7(driverFactory = DatabaseDriverFactory(this))
         }

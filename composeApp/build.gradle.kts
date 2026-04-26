@@ -47,6 +47,9 @@ kotlin {
             implementation("com.russhwolf:multiplatform-settings-coroutines:1.1.1")
             implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.5.0")
             implementation(compose.materialIconsExtended)
+
+            implementation("io.insert-koin:koin-core:3.5.3")
+            implementation("io.insert-koin:koin-compose:1.1.2")
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)

@@ -25,9 +25,9 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
-
 import id.ac.itera.nim123140142.tugas7.db.Note
 import id.ac.itera.nim123140142.tugas7.db.NotesDatabase
+import org.koin.compose.koinInject
 
 class NoteRepository(database: NotesDatabase) {
     private val queries = database.noteQueries
@@ -45,6 +45,8 @@ fun AppTugas7(driverFactory: DatabaseDriverFactory) {
     val repository = remember { NoteRepository(database) }
     val scope = rememberCoroutineScope()
 
+    val platform: Platform = koinInject()
+
     val isDarkThemeState = remember { mutableStateOf(false) }
     val searchQueryState = remember { mutableStateOf("") }
     val showAddDialogState = remember { mutableStateOf(false) }
@@ -60,23 +62,20 @@ fun AppTugas7(driverFactory: DatabaseDriverFactory) {
     val notesState = notesFlow.collectAsState(initial = emptyList<Note>())
     val notesList: List<Note> = notesState.value
 
-
     val pinkPastel = Color(0xFFFFD1DC)
     val bgPastel = Color(0xFFFFF0F5)
     val pinkTua = Color(0xFFFF69B4)
-
     val darkPinkPastel = Color(0xFF88304E)
     val darkBgPastel = Color(0xFF2C2C2C)
     val darkSurface = Color(0xFF3E3E3E)
 
     val cardColors = listOf(
-        Color(0xFFB2FBA5), // Hijau Pastel
-        Color(0xFFFFDAB9), // Peach
-        Color(0xFFE6E6FA), // Lavender
-        Color(0xFFAEC6CF)  // Biru Pastel
+        Color(0xFFB2FBA5),
+        Color(0xFFFFDAB9),
+        Color(0xFFE6E6FA),
+        Color(0xFFAEC6CF)
     )
 
-    // Memaksa Material3 untuk menggunakan warna kita
     val pastelColorScheme = if (isDarkThemeState.value) {
         darkColorScheme(
             primary = darkPinkPastel,
@@ -96,9 +95,15 @@ fun AppTugas7(driverFactory: DatabaseDriverFactory) {
             topBar = {
                 TopAppBar(
                     title = {
-                        Text("Pastel Notes ✨",
-                            fontWeight = FontWeight.Bold,
-                            color = if(isDarkThemeState.value) Color.White else Color.DarkGray)
+                        Column {
+                            Text("Pastel Notes ✨", fontWeight = FontWeight.Bold, color = if(isDarkThemeState.value) Color.White else Color.DarkGray)
+                            Text(
+                                text = "Device: ${platform.name}",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Normal,
+                                color = if(isDarkThemeState.value) Color.LightGray else Color.DarkGray.copy(alpha = 0.7f)
+                            )
+                        }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = if (isDarkThemeState.value) darkPinkPastel else pinkPastel
@@ -107,7 +112,7 @@ fun AppTugas7(driverFactory: DatabaseDriverFactory) {
                         IconButton(onClick = { isDarkThemeState.value = !isDarkThemeState.value }) {
                             Icon(
                                 imageVector = if (isDarkThemeState.value) Icons.Default.Star else Icons.Default.Favorite,
-                                contentDescription = "Theme",
+                                contentDescription = null,
                                 tint = if(isDarkThemeState.value) Color.White else pinkTua
                             )
                         }
@@ -119,7 +124,7 @@ fun AppTugas7(driverFactory: DatabaseDriverFactory) {
                     onClick = { editNoteState.value = null; showAddDialogState.value = true },
                     containerColor = pinkTua
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = "Add", tint = Color.White)
+                    Icon(Icons.Default.Add, contentDescription = null, tint = Color.White)
                 }
             },
             containerColor = if (isDarkThemeState.value) darkBgPastel else bgPastel
@@ -129,7 +134,7 @@ fun AppTugas7(driverFactory: DatabaseDriverFactory) {
                     value = searchQueryState.value,
                     onValueChange = { searchQueryState.value = it },
                     placeholder = { Text("Cari catatan pastelmu...") },
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -164,9 +169,17 @@ fun AppTugas7(driverFactory: DatabaseDriverFactory) {
                                             fontSize = 18.sp,
                                             color = if(isDarkThemeState.value) Color.White else Color.DarkGray
                                         )
-                                        IconButton(onClick = { scope.launch { repository.deleteNote(note.id) } }) {
-                                            Icon(Icons.Default.Delete, contentDescription = "Delete", tint = Color.Red.copy(alpha = 0.7f))
+
+                                        // INI BAGIAN YANG DITAMBAHKAN TOMBOL SHARE-NYA
+                                        Row {
+                                            ShareNoteButton(title = note.title, content = note.content)
+
+                                            IconButton(onClick = { scope.launch { repository.deleteNote(note.id) } }) {
+                                                Icon(Icons.Default.Delete, contentDescription = null, tint = Color.Red.copy(alpha = 0.7f))
+                                            }
                                         }
+                                        // BATAS BAGIAN YANG DITAMBAHKAN
+
                                     }
                                     Text(
                                         note.content,
@@ -179,59 +192,57 @@ fun AppTugas7(driverFactory: DatabaseDriverFactory) {
                     }
                 }
             }
-        }
 
-        if (showAddDialogState.value) {
-            val currentTitle = editNoteState.value?.title ?: ""
-            val currentContent = editNoteState.value?.content ?: ""
-            val titleInput = remember { mutableStateOf(currentTitle) }
-            val contentInput = remember { mutableStateOf(currentContent) }
+            if (showAddDialogState.value) {
+                val titleInput = remember { mutableStateOf(editNoteState.value?.title ?: "") }
+                val contentInput = remember { mutableStateOf(editNoteState.value?.content ?: "") }
 
-            AlertDialog(
-                onDismissRequest = { showAddDialogState.value = false },
-                title = {
-                    Text(
-                        text = if (editNoteState.value == null) "Catatan Baru 🎀" else "Edit Catatan 🎀",
-                        color = if(isDarkThemeState.value) Color.White else Color.DarkGray
-                    )
-                },
-                containerColor = if (isDarkThemeState.value) darkSurface else Color.White,
-                text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedTextField(
-                            value = titleInput.value,
-                            onValueChange = { titleInput.value = it },
-                            label = { Text("Judul") }
+                AlertDialog(
+                    onDismissRequest = { showAddDialogState.value = false },
+                    title = {
+                        Text(
+                            text = if (editNoteState.value == null) "Catatan Baru 🎀" else "Edit Catatan 🎀",
+                            color = if(isDarkThemeState.value) Color.White else Color.DarkGray
                         )
-                        OutlinedTextField(
-                            value = contentInput.value,
-                            onValueChange = { contentInput.value = it },
-                            label = { Text("Isi") },
-                            modifier = Modifier.height(120.dp)
-                        )
-                    }
-                },
-                confirmButton = {
-                    Button(
-                        colors = ButtonDefaults.buttonColors(containerColor = pinkTua),
-                        onClick = {
-                            scope.launch {
-                                if (editNoteState.value == null) {
-                                    repository.insertNote(titleInput.value, contentInput.value)
-                                } else {
-                                    repository.updateNote(editNoteState.value!!.id, titleInput.value, contentInput.value)
-                                }
-                                showAddDialogState.value = false
-                            }
+                    },
+                    containerColor = if (isDarkThemeState.value) darkSurface else Color.White,
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedTextField(
+                                value = titleInput.value,
+                                onValueChange = { titleInput.value = it },
+                                label = { Text("Judul") }
+                            )
+                            OutlinedTextField(
+                                value = contentInput.value,
+                                onValueChange = { contentInput.value = it },
+                                label = { Text("Isi") },
+                                modifier = Modifier.height(120.dp)
+                            )
                         }
-                    ) { Text("Simpan", color = Color.White) }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showAddDialogState.value = false }) {
-                        Text("Batal", color = if(isDarkThemeState.value) Color.LightGray else Color.DarkGray)
+                    },
+                    confirmButton = {
+                        Button(
+                            colors = ButtonDefaults.buttonColors(containerColor = pinkTua),
+                            onClick = {
+                                scope.launch {
+                                    if (editNoteState.value == null) {
+                                        repository.insertNote(titleInput.value, contentInput.value)
+                                    } else {
+                                        repository.updateNote(editNoteState.value!!.id, titleInput.value, contentInput.value)
+                                    }
+                                    showAddDialogState.value = false
+                                }
+                            }
+                        ) { Text("Simpan", color = Color.White) }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showAddDialogState.value = false }) {
+                            Text("Batal", color = if(isDarkThemeState.value) Color.LightGray else Color.DarkGray)
+                        }
                     }
-                }
-            )
+                )
+            }
         }
     }
 }
