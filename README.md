@@ -1,84 +1,48 @@
-# Tugas 2, Tugas 3, Tugas 4 
+# Pastel Notes (Compose Multiplatform)
 
-# Tugas 2 Advanced Kotlin
+Aplikasi pencatat (*notes*) lintas platform (Android & Desktop) dengan tema Pink Pastel yang menggemaskan! ✨ Dibangun menggunakan **Kotlin Multiplatform (KMP)** sebagai pemenuhan Tugas 7 dan Tugas 8.
 
-**Nama**: Keira Lakeisha Fachra Fuady  
-**NIM**: 123140142  
-**Prodi**: Teknik Informatika - Institut Teknologi Sumatera (ITERA)  
-**Mata Kuliah**: Pengembangan Aplikasi Mobile
+## Fitur Utama
 
----
+### 1. KMP Local Storage - Tugas 7 (SQLDelight)
+Aplikasi ini memiliki fungsionalitas CRUD (*Create, Read, Update, Delete*) yang menyimpan data secara lokal:
+* **Tambah Catatan:** Menyimpan catatan baru dengan warna kartu pastel yang dinamis.
+* **Edit Catatan:** Memperbarui judul dan isi catatan.
+* **Hapus Catatan:** Menghapus catatan yang tidak lagi diperlukan.
+* **Cari Catatan:** Fitur pencarian (*search bar*) yang langsung merespons ketikan pengguna.
 
-## 📱 Deskripsi Aplikasi
-**News Feed Simulator** adalah aplikasi sederhana berbasis **Kotlin Multiplatform (KMP)** yang mendemonstrasikan penggunaan konsep *Asynchronous Programming* modern.
+### 2. Platform-Specific API & DI - Tugas 8 (expect/actual & Koin)
+Aplikasi ini tidak hanya berjalan di dua OS, tapi juga mampu berkomunikasi dengan fitur asli sistem operasi tersebut:
+* **Deteksi Perangkat (Koin DI):** Mengambil nama sistem operasi (contoh: *Device: Android 13* atau *Device: Windows 11*) secara otomatis dan disuntikkan ke UI menggunakan **Koin**.
+* **Native Share Intent:** * Di **Android**: Menampilkan pop-up *Share* bawaan HP untuk membagikan teks catatan ke WhatsApp/aplikasi lain.
+  * Di **Desktop (JVM)**: Berfungsi sebagai tombol *Copy to Clipboard* untuk menyalin isi catatan.
 
-Aplikasi ini mensimulasikan aliran berita yang masuk secara *real-time* dan memungkinkan pengguna untuk membaca detail berita serta memfilter kategori.
-
-## 🚀 Fitur Utama
-Aplikasi ini dibangun untuk memenuhi kriteria penilaian praktikum dengan fitur sebagai berikut:
-
-1.  **Kotlin Flow**:
-    - Menggunakan `flow {}` builder untuk memancarkan data berita baru secara otomatis setiap **2 detik**.
-2.  **State Management (StateFlow)**:
-    - Menggunakan `StateFlow` untuk melacak dan menampilkan **jumlah berita yang telah dibaca** secara reaktif.
-3.  **Coroutines (Async)**:
-    - Menerapkan `suspend function` dan `delay` untuk mensimulasikan proses *loading* saat mengambil detail berita.
-4.  **Flow Operators**:
-    - Menggunakan operator filter untuk memilah berita berdasarkan kategori (**Teknologi** atau **Lokal**).
-
-## 🏆 Fitur Bonus (+10%)
-Saya telah mengimplementasikan fitur tambahan sesuai tantangan tugas:
-
-- [x] **Unit Testing**: 
-    - Menggunakan library `kotlinx-coroutines-test` untuk menguji logika `BeritaViewModel`.
-    - Pengujian meliputi verifikasi emisi data Flow dan perhitungan StateFlow counter.
-    - File test: `commonTest/kotlin/BeritaViewModelTest.kt`.
-    
-- [x] **Error Handling**:
-    - Menggunakan operator `.catch` pada Flow untuk menangkap *exception* (simulasi error server).
-    - Menampilkan *fallback UI* (Card berwarna merah) saat terjadi error, sehingga aplikasi tidak *force close*.
-
-## 🛠️ Teknologi yang Digunakan
-- **Bahasa**: Kotlin
-- **Framework UI**: Compose Multiplatform
-- **Concurrency**: Kotlin Coroutines & Flow
-- **Testing**: Kotlin Test & Coroutines Test
-
-## 📸 Screenshot Aplikasi
-
-| Tampilan Utama (Flow & Counter) dan Simulasi Error Handling (Bonus) |
-|:------------------------------------------------------------:|
-| ![Main App]![bukti_tugas2](https://github.com/user-attachments/assets/8db2c75a-91fa-466e-aee7-38e7f7f74822)
+### 3. Tema Terang & Gelap (Dark Mode)
+Mendukung pergantian tema dari Pink Pastel (Terang) menjadi variasi warna gelap yang nyaman di mata tanpa merusak struktur UI.
 
 ---
 
-# Tugas 3 Profil Interaktif (Jetpack Compose)
+## 📸 Dokumentasi (Screenshots)
 
-Aplikasi ini adalah sebuah halaman profil interaktif yang dibangun menggunakan **Jetpack Compose**.
+<img width="391" height="865" alt="WhatsApp Image 2026-04-26 at 17 36 24" src="https://github.com/user-attachments/assets/5ad7d7bb-87e4-4d16-aa03-91d8c12c56de" />
+<img width="391" height="865" alt="WhatsApp Image 2026-04-26 at 17 36 52" src="https://github.com/user-attachments/assets/5007c366-b667-45cb-9e9d-8751e40c6096" />
 
-## ✨ Fitur Aplikasi
-- Menampilkan UI profil (Foto, Nama, Status, dan Kartu Kontak).
-- Menerapkan desain *layout* yang rapi dengan tema warna pastel.
-- Terdapat tombol **"Lihat Profil Lengkap"** yang interaktif.
-- **[Bonus Terpenuhi]** Mengimplementasikan **`AnimatedVisibility`** untuk memunculkan teks biografi dengan animasi yang halus saat tombol diklik.
 
-## 📸 Dokumentasi / Screenshot Hasil
-Berikut adalah bukti tampilan aplikasi saat dijalankan dan tombol "Lihat Profil Lengkap" telah diklik:
-
-![bukti_tugas3](https://github.com/user-attachments/assets/92e91670-9802-40c3-9d2d-3defe67e4d37)
-
-# Tugas 4 Pemrograman Mobile: Profil App (MVVM, State Hoisting, & Dark Mode)
-
-Repository ini berisi kumpulan tugas praktikum Mobile yang disatukan dalam satu *project* Jetpack Compose.
-
-## ✨ Deskripsi Tugas 4
-Pada Tugas 4 ini, aplikasi profil dikembangkan lebih lanjut dengan menerapkan arsitektur dan fungsionalitas tingkat lanjut menggunakan Jetpack Compose:
-
-1. **MVVM (Model-View-ViewModel):** Memisahkan *business logic* (`ProfileViewModel`) dari komponen UI (`AppTugas4`), sehingga kode lebih rapi dan mudah di-*maintenance*.
-2. **State Hoisting:** Menerapkan komponen UI yang *stateless* (seperti komponen `InputForm`), sehingga fungsi dapat digunakan kembali secara efisien.
-3. **Dark Mode Toggle:** Implementasi pergantian tema (Terang/Gelap) yang dikelola melalui StateFlow, memungkinkan perubahan warna latar, *card*, dan teks secara *real-time*.
-4. **Edit Profil Dinamis:** Menambahkan tombol "Edit Profil" dengan animasi transisi (`AnimatedVisibility`) yang memungkinkan pengguna mengubah Nama dan Bio secara langsung.
-
+Link Demo: https://drive.google.com/file/d/1a9VHelHJv1tYa1J6xGHQu5Qg2JchspVz/view?usp=sharing
 ---
 
-**Terima kasih!**
+## Teknologi yang Digunakan
+* **UI Framework:** Compose Multiplatform
+* **Database:** SQLDelight (Local SQLite)
+* **Dependency Injection:** Koin
+* **Asynchronous:** Kotlin Coroutines & Flow
+* **Architecture:** Pattern `expect/actual`
+
+## Cara Menjalankan Aplikasi
+
+1. *Clone* repositori ini.
+2. Buka proyek menggunakan **Android Studio**.
+3. Tunggu proses *Sync Gradle* selesai.
+4. Pilih target perangkat:
+   * **`composeApp`** untuk menjalankan di Emulator/HP Android.
+   * **`desktopApp`** (atau ketik `./gradlew run` di terminal) untuk menjalankan di Laptop/PC.
