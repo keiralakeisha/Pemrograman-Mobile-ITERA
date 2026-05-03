@@ -9,9 +9,8 @@ Aplikasi catatan jurnal harian berbasis Kotlin Multiplatform (KMP) dengan antarm
 * **Cross-Platform**: Dibangun menggunakan Compose Multiplatform.
 
 ## 📸 Dokumentasi
-*Ganti teks dan tautan di bawah ini dengan gambar *screenshot* aplikasi Anda saat sudah diunggah ke GitHub.*
+<img width="392" height="867" alt="WhatsApp Image 2026-05-03 at 20 47 21" src="https://github.com/user-attachments/assets/977fd0a6-8dd3-4ba4-aaab-86434c72aeb7" />
 
-![Dokumentasi Pastel Notes](https://via.placeholder.com/400x600.png?text=Screenshot+Aplikasi+Di+Sini)
 
 ---
 *Dibuat untuk memenuhi Tugas 9.*
